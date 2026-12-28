@@ -1,6 +1,7 @@
-# Teacher model stores teacher information.
-# Each teacher belongs to one admin.
-# A teacher can teach multiple courses through teaching assignments.
 class Teacher < ApplicationRecord
-  belongs_to :admin
+  belongs_to :user
+  belongs_to :school
+
+  has_many :teaching_assignments
+  has_many :courses, through: :teaching_assignments
 end
