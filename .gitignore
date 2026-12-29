@@ -49,3 +49,6 @@ build/
 *.bridgesupport
 build-iPhoneOS/
 build-iPhoneSimulator/
+
+/app/assets/builds/*
+!/app/assets/builds/.keep
