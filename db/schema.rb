@@ -11,8 +11,11 @@
 # It's strongly recommended that you check this file into your version control system.
 
 ActiveRecord::Schema[7.1].define(version: 2026_12_28_121623) do
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "plpgsql"
+
   create_table "courses", force: :cascade do |t|
-    t.integer "school_id", null: false
+    t.bigint "school_id", null: false
     t.string "name"
     t.text "description"
     t.datetime "created_at", null: false
@@ -21,8 +24,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_28_121623) do
   end
 
   create_table "enrollments", force: :cascade do |t|
-    t.integer "student_id", null: false
-    t.integer "course_id", null: false
+    t.bigint "student_id", null: false
+    t.bigint "course_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["course_id"], name: "index_enrollments_on_course_id"
@@ -31,8 +34,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_28_121623) do
   end
 
   create_table "parent_students", force: :cascade do |t|
-    t.integer "parent_id", null: false
-    t.integer "student_id", null: false
+    t.bigint "parent_id", null: false
+    t.bigint "student_id", null: false
     t.string "relationship", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -42,8 +45,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_28_121623) do
   end
 
   create_table "parents", force: :cascade do |t|
-    t.integer "user_id", null: false
-    t.integer "school_id", null: false
+    t.bigint "user_id", null: false
+    t.bigint "school_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["school_id"], name: "index_parents_on_school_id"
@@ -52,8 +55,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_28_121623) do
   end
 
   create_table "school_memberships", force: :cascade do |t|
-    t.integer "user_id", null: false
-    t.integer "school_id", null: false
+    t.bigint "user_id", null: false
+    t.bigint "school_id", null: false
     t.string "role", null: false
     t.string "status", default: "active", null: false
     t.datetime "created_at", null: false
@@ -74,8 +77,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_28_121623) do
 
   create_table "students", force: :cascade do |t|
     t.date "date_of_birth"
-    t.integer "user_id", null: false
-    t.integer "school_id", null: false
+    t.bigint "user_id", null: false
+    t.bigint "school_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["school_id"], name: "index_students_on_school_id"
@@ -85,8 +88,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_28_121623) do
 
   create_table "teachers", force: :cascade do |t|
     t.string "specialization"
-    t.integer "user_id", null: false
-    t.integer "school_id", null: false
+    t.bigint "user_id", null: false
+    t.bigint "school_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["school_id"], name: "index_teachers_on_school_id"
@@ -95,8 +98,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_28_121623) do
   end
 
   create_table "teaching_assignments", force: :cascade do |t|
-    t.integer "teacher_id", null: false
-    t.integer "course_id", null: false
+    t.bigint "teacher_id", null: false
+    t.bigint "course_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["course_id"], name: "index_teaching_assignments_on_course_id"
