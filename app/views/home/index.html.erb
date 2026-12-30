@@ -18,12 +18,28 @@
 
     <!-- Authentication buttons -->
     <div class="flex items-center gap-3">
-      <%= link_to "Login", new_user_session_path,
-          class: "px-4 py-2 text-blue-700 font-semibold hover:bg-blue-50 rounded-lg" %>
 
-      <%= link_to "Sign Up", new_user_registration_path,
-          class: "px-5 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition" %>
-    </div>
+  <% if user_signed_in? %>
+
+    <span class="text-gray-600 text-sm">
+      Welcome, <%= current_user.email %>
+    </span>
+
+    <%= link_to "Logout", destroy_user_session_path,
+        data: { turbo_method: :delete },
+        class: "px-5 py-2 bg-red-600 text-white rounded-lg font-semibold hover:bg-red-700 transition" %>
+
+  <% else %>
+
+    <%= link_to "Login", new_user_session_path,
+        class: "px-4 py-2 text-blue-700 font-semibold hover:bg-blue-50 rounded-lg" %>
+
+    <%= link_to "Sign Up", new_user_registration_path,
+        class: "px-5 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition" %>
+
+  <% end %>
+
+</div>
 
   </div>
 </header>
@@ -108,3 +124,151 @@
 
   </div>
 </section>
+
+
+<!-- FEATURES SECTION -->
+<section id="features" class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Section Heading -->
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <p class="text-blue-600 font-semibold uppercase tracking-wider mb-3">
+        Our Features
+      </p>
+
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+        Everything Your School Needs
+      </h2>
+
+      <p class="text-gray-600 leading-relaxed">
+        Manage your school activities easily with one connected platform
+        designed for administrators, teachers, students and parents.
+      </p>
+    </div>
+
+    <!-- Feature Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- Admin -->
+      <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition">
+        <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+          🏫
+        </div>
+
+        <h3 class="text-xl font-bold text-gray-900 mb-3">
+          Administration
+        </h3>
+
+        <p class="text-gray-600 leading-relaxed">
+          Manage students, teachers, courses and school operations
+          from one centralized dashboard.
+        </p>
+      </div>
+
+      <!-- Teachers -->
+      <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition">
+        <div class="w-14 h-14 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+          👩‍🏫
+        </div>
+
+        <h3 class="text-xl font-bold text-gray-900 mb-3">
+          Teacher Management
+        </h3>
+
+        <p class="text-gray-600 leading-relaxed">
+          Organize teaching assignments, manage academic activities
+          and keep track of student progress.
+        </p>
+      </div>
+
+      <!-- Students & Parents -->
+      <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition">
+        <div class="w-14 h-14 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+          🎓
+        </div>
+
+        <h3 class="text-xl font-bold text-gray-900 mb-3">
+          Student & Parent Portal
+        </h3>
+
+        <p class="text-gray-600 leading-relaxed">
+          Access report cards, daily work, assignments and important
+          academic updates in one place.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA SECTION -->
+<section class="py-20 bg-blue-600">
+  <div class="max-w-4xl mx-auto px-6 text-center">
+
+    <h2 class="text-3xl md:text-4xl font-bold text-white mb-5">
+      Ready to Make Your School Smarter?
+    </h2>
+
+    <p class="text-blue-100 text-lg mb-8">
+      Join SchoolSphere and simplify your school's everyday management.
+    </p>
+
+    <%= link_to "Get Started Today", new_user_registration_path,
+        class: "inline-block px-8 py-3 bg-white text-blue-700 font-semibold rounded-lg hover:bg-gray-100 transition" %>
+
+  </div>
+</section>
+
+
+
+<!-- FOOTER -->
+<footer id="contact" class="bg-gray-900 text-gray-300 py-12">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+      <div>
+        <h3 class="text-2xl font-bold text-white mb-4">
+          SchoolSphere
+        </h3>
+        <p class="text-gray-400 leading-relaxed">
+          Making school management simpler and smarter
+          for a better educational future.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-white font-semibold text-lg mb-4">
+          Quick Links
+        </h3>
+
+        <div class="flex flex-col gap-3">
+          <a href="#home" class="hover:text-white">Home</a>
+          <a href="#about" class="hover:text-white">About</a>
+          <a href="#features" class="hover:text-white">Features</a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-white font-semibold text-lg mb-4">
+          Account
+        </h3>
+
+        <div class="flex flex-col gap-3">
+          <%= link_to "Login", new_user_session_path,
+              class: "hover:text-white" %>
+
+          <%= link_to "Sign Up", new_user_registration_path,
+              class: "hover:text-white" %>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="border-t border-gray-700 mt-10 pt-6 text-center text-sm text-gray-400">
+      © <%= Date.current.year %> SchoolSphere. All rights reserved.
+    </div>
+
+  </div>
+</footer>
